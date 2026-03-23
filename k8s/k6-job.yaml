@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-test
+spec:
+  parallelism: 2
+  template:
+    spec:
+      containers:
+      - name: k6
+        image: k6-demo
+        command: ["k6", "run", "src/tests/test.js"]
+      restartPolicy: Never
